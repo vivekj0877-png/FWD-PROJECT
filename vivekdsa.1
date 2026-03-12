@@ -1,0 +1,74 @@
+import java.util.Scanner;
+
+public class vivekdsa {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        double weight, height, bmi;
+        String level;
+
+        String[] beginnerWorkouts = {
+                "Jumping Jacks",
+                "Push Ups",
+                "Bodyweight Squats"
+        };
+
+        String[] advancedWorkouts = {
+                "Deadlift",
+                "Bench Press",
+                "Pull Ups"
+        };
+
+        System.out.println("----- Virtual Health & Fitness Hub -----");
+
+        // Taking inputs
+        System.out.print("Enter your weight (kg): ");
+        weight = sc.nextDouble();
+
+        System.out.print("Enter your height (cm): ");
+        height = sc.nextDouble();
+
+        height = height / 100;
+
+        // BMI Calculation
+        bmi = weight / (height * height);
+
+        System.out.println("\nYour BMI is: " + String.format("%.2f", bmi));
+
+        if (bmi < 18.5)
+            System.out.println("Category: Underweight");
+        else if (bmi < 25)
+            System.out.println("Category: Normal");
+        else if (bmi < 30)
+            System.out.println("Category: Overweight");
+        else
+            System.out.println("Category: Obese");
+
+        // Workout level
+        sc.nextLine(); // clear buffer
+        System.out.print("\nSelect Workout Level (All / Beginner / Advanced): ");
+        level = sc.nextLine();
+
+        System.out.println("\nWorkout Plan:");
+
+        if(level.equalsIgnoreCase("All") || level.equalsIgnoreCase("Beginner")) {
+
+            System.out.println("\nBeginner Workouts:");
+            for(int i = 0; i < beginnerWorkouts.length; i++) {
+                System.out.println("- " + beginnerWorkouts[i]);
+            }
+        }
+
+        if(level.equalsIgnoreCase("All") || level.equalsIgnoreCase("Advanced")) {
+
+            System.out.println("\nAdvanced Workouts:");
+            for(int i = 0; i < advancedWorkouts.length; i++) {
+                System.out.println("- " + advancedWorkouts[i]);
+            }
+        }
+
+        sc.close();
+    }
+}
